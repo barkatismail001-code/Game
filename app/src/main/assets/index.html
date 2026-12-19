@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101b2b"><title>رئيس الجزائر 2026</title>
+<style>
+:root{--bg:#0b1320;--panel:#142237;--panel2:#1b2d45;--gold:#d7b56d;--mint:#62c9a4;--red:#df7777;--txt:#edf2f7;--muted:#9fb0c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1a2e48,#0b1320 58%);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:4;background:#101b2bf2;border-bottom:1px solid #34465d;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:bold;color:var(--gold);font-size:17px}.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.pill{border:1px solid #476078;border-radius:30px;padding:6px 9px;font-size:11px;color:var(--mint)}
+main{padding:12px;max-width:900px;margin:auto}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat,.panel,.tile{background:linear-gradient(145deg,#1a2b42,#111e30);border:1px solid #30445e;border-radius:13px;padding:12px}
+.stat small{color:var(--muted)}.stat b{display:block;font-size:20px;margin-top:6px;color:var(--gold)}
+.section-title{font-size:16px;margin:18px 2px 9px;color:#f1d69b}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px;position:sticky;top:57px;background:#0d1827;z-index:3}
+button{font:inherit;border:0;border-radius:10px;padding:10px 12px;background:#263c57;color:var(--txt);cursor:pointer}
+button.active{background:var(--gold);color:#172235;font-weight:bold}button.primary{background:#b89551;color:#101b2b;font-weight:bold}button.danger{background:#673b46}button:disabled{opacity:.4}
+.view{display:none}.view.active{display:block}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mapbox{height:270px;border-radius:14px;background:linear-gradient(160deg,#17364a,#15293a 48%,#243a34);border:1px solid #496176;position:relative;overflow:hidden}
+.mapbox:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:25px 25px}
+.globe{width:190px;height:190px;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#8fc5a2,#327b68 35%,#17445b 70%,#0d2639);box-shadow:0 0 40px #61a9b766,inset -18px -12px 30px #061626;display:grid;place-items:center;font-size:30px}
+.maplabel{position:absolute;bottom:10px;right:12px;background:#091521cc;padding:7px 10px;border-radius:8px;font-size:12px}
+.wilaya-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.wilaya{padding:9px 5px;font-size:12px;background:#203751;border:1px solid #38536e}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #2b4058}
+.muted{color:var(--muted);font-size:12px}.meter{height:7px;background:#30445a;border-radius:9px;overflow:hidden;margin-top:7px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#55b894,#d9bd72)}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.card-actions button{font-size:12px;padding:8px}
+select,input{background:#0e1a29;border:1px solid #405670;color:white;padding:10px;border-radius:9px;width:100%;margin:5px 0}
+.notice{padding:10px;border-radius:10px;background:#25384d;color:#d8e5f2;font-size:12px;line-height:1.7;margin:8px 0}
+.news{border-right:3px solid var(--gold);padding:8px 10px;background:#18283d;border-radius:8px;margin:7px 0;font-size:13px}
+footer{text-align:center;color:#8194a9;font-size:10px;padding:20px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.wilaya-grid{grid-template-columns:repeat(6,1fr)}.mapbox{height:340px}}
+
+.city-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.city-toolbar button{font-size:12px;padding:8px 10px}
+.city-stage{height:440px;position:relative;overflow:hidden;border:1px solid #46617b;border-radius:14px;background:linear-gradient(#9dc3c0 0%,#789e9c 44%,#506e69 100%);touch-action:none}
+#cityCanvas{width:100%;height:100%;display:block}
+.city-hud{position:absolute;top:9px;right:9px;left:9px;display:flex;justify-content:space-between;pointer-events:none;gap:8px}
+.city-hud span{background:#0b182bd9;border:1px solid #ffffff24;padding:6px 9px;border-radius:8px;font-size:11px}
+.city-help{position:absolute;bottom:9px;right:9px;background:#0b182bd9;padding:7px 9px;border-radius:8px;font-size:10px;color:#e4edf5;pointer-events:none}
+.city-detail{margin-top:10px}
+.city-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.city-metrics .stat b{font-size:17px}
+
+</style></head>
+<body>
+<header><div><div class="brand">🇩🇿 PRESIDENT OF ALGERIA 2026</div><div class="sub">محاكاة رئاسة الجمهورية • الإصدار 0.3</div></div><span class="pill" id="day">اليوم 1</span></header>
+<main>
+<div class="stats">
+ <div class="stat"><small>الخزينة العامة</small><b id="treasury">18.4 مليار $</b></div>
+ <div class="stat"><small>احتياطي الصرف</small><b id="reserves">68.2 مليار $</b></div>
+ <div class="stat"><small>مؤشر الرضا</small><b id="approval">62%</b></div>
+ <div class="stat"><small>التضخم</small><b id="inflation">5.2%</b></div>
+</div>
+<div class="tabs">
+ <button class="active" data-tab="world">العالم</button><button data-tab="algeria">الجزائر</button><button data-tab="city">مدينة الأغواط</button><button data-tab="economy">الاقتصاد</button><button data-tab="diplomacy">الدبلوماسية</button><button data-tab="government">الحكومة</button><button data-tab="news">الأخبار</button>
+</div>
+<section id="world" class="view active">
+ <div class="section-title">🌍 الكرة الأرضية — اختر وجهتك</div>
+ <div class="mapbox"><div class="globe">🌐</div><div class="maplabel">العالم • عرض تجريبي تفاعلي</div></div>
+ <div class="notice">اختر الجزائر للدخول إلى خريطتها. في الإصدارات اللاحقة ستُضاف طبقات جغرافية ثلاثية الأبعاد وبيانات الدول.</div>
+ <button class="primary" onclick="tab('algeria')">الدخول إلى الجزائر ←</button>
+ <div class="section-title">العلاقات الدولية</div><div id="worldRelations"></div>
+</section>
+<section id="algeria" class="view">
+ <div class="section-title">🇩🇿 الجزائر — الولايات</div>
+ <div class="mapbox" style="height:190px"><div style="position:absolute;inset:24px 30%;background:#d4bd83;clip-path:polygon(15% 0,80% 5%,100% 30%,82% 65%,70% 100%,35% 88%,5% 55%,0 20%);opacity:.9"></div><div class="maplabel">خريطة تخطيطية — اختر ولاية</div></div>
+ <div class="notice">البيانات السكانية والاقتصادية في هذه النسخة تجريبية وليست إحصاءات رسمية.</div>
+ <div class="wilaya-grid" id="wilayas"></div>
+ <div id="provincePanel" class="panel" style="margin-top:12px;display:none"></div>
+</section>
+
+<section id="city" class="view">
+ <div class="section-title">🏙️ مدينة الأغواط — محاكاة حضرية حية</div>
+ <div class="notice">مشهد حضري تجريبي بمنظور شبه ثلاثي الأبعاد. اسحب لتحريك الكاميرا، واستعمل أزرار التقريب، واضغط على مبنى لعرض ملفه. حركة السكان والسيارات محاكاة داخل اللعبة وليست بيانات واقعية.</div>
+ <div class="city-toolbar">
+  <button onclick="cityZoom(1.18)">تكبير +</button><button onclick="cityZoom(.85)">تصغير −</button>
+  <button onclick="cityReset()">إعادة ضبط الكاميرا</button><button onclick="toggleCityPause()" id="cityPause">إيقاف الحركة</button>
+ </div>
+ <div class="city-stage" id="cityStage">
+  <canvas id="cityCanvas"></canvas>
+  <div class="city-hud"><span id="cityClock">08:00 • صباحاً</span><span id="cityPopulation">السكان: 12,480</span></div>
+  <div class="city-help">اسحب للتحريك • اضغط على المباني للتفاصيل</div>
+ </div>
+ <div class="city-metrics" style="margin-top:10px">
+  <div class="stat"><small>النشاط الاقتصادي</small><b id="cityActivity">68%</b></div>
+  <div class="stat"><small>حركة المرور</small><b id="cityTraffic">متوسطة</b></div>
+ </div>
+ <div id="cityBuildingDetail" class="panel city-detail"><div class="muted">اختر مبنى من المدينة لعرض بياناته وإجراءات إدارته.</div></div>
+</section>
+
+<section id="economy" class="view">
+ <div class="section-title">📊 الاقتصاد الوطني والتجارة</div>
+ <div class="panel">
+  <div class="row"><span>الاستيراد</span><b id="importsState">مفتوح</b></div><div class="row"><span>التصدير</span><b>نشط</b></div>
+  <div class="row"><span>إنتاج الطاقة</span><b>مستقر</b></div>
+  <div class="row"><span>الميزانية</span><b id="budget">متوازنة نسبياً</b></div>
+  <div class="card-actions"><button onclick="trade('open')">فتح الاستيراد</button><button onclick="trade('restricted')">تقييد الاستيراد</button><button class="danger" onclick="trade('closed')">غلق الاستيراد</button></div>
+ </div>
+ <div class="section-title">مؤشرات القطاعات</div><div id="sectors"></div>
+</section>
+<section id="diplomacy" class="view">
+ <div class="section-title">🤝 العلاقات الدبلوماسية</div>
+ <div class="panel"><label>اختر الدولة</label><select id="country"><option>فرنسا</option><option>إسبانيا</option><option>إيطاليا</option><option>الولايات المتحدة</option><option>الصين</option><option>روسيا</option><option>تونس</option><option>ليبيا</option><option>النيجر</option><option>مالي</option><option>المغرب</option><option>موريتانيا</option></select>
+ <label>الإجراء الدبلوماسي</label><select id="dAction"><option value="talk">طلب مفاوضات</option><option value="ambassador">استدعاء السفير للتشاور</option><option value="break">قطع العلاقات الدبلوماسية</option><option value="embassy">فتح سفارة</option><option value="aid">تقديم دعم خارجي</option><option value="border">إغلاق الحدود</option><option value="air">تقييد المجال الجوي</option></select>
+ <button class="primary" style="width:100%;margin-top:8px" onclick="diplomacy()">تنفيذ القرار</button></div>
+ <div class="section-title">سجل العلاقات</div><div id="diplomacyLog"></div>
+</section>
+<section id="government" class="view">
+ <div class="section-title">🏛️ الحكومة والإدارة</div><div class="panel" id="ministers"></div>
+ <div class="section-title">إدارة المسؤولين</div><div class="panel"><label>المسؤول</label><select id="official"><option>وزير المالية</option><option>وزير الصناعة</option><option>وزير النقل</option><option>والي الجزائر</option><option>والي الأغواط</option></select><label>الإجراء</label><select id="officialAction"><option>تقييم الأداء</option><option>إنهاء المهام وفق الإجراءات</option><option>فتح تدقيق إداري</option><option>تعيين خلف</option></select><button class="primary" style="width:100%;margin-top:8px" onclick="officialDecision()">إصدار قرار إداري</button></div>
+ <div class="section-title">المواطنون الافتراضيون</div><div class="panel"><input id="citizenSearch" placeholder="ابحث بالاسم أو الولاية" oninput="renderCitizens()"><div id="citizens"></div></div>
+</section>
+<section id="news" class="view">
+ <div class="section-title">📰 مركز الأخبار والتقارير</div><div id="newsList"></div><button class="primary" onclick="nextDay()">الانتقال إلى الشهر التالي</button>
+</section>
+<footer>نسخة أولية قابلة للتطوير • كل الشخصيات والأرقام والأحداث داخل اللعبة افتراضية</footer>
+</main>
+<script>
+const wilayaNames=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+let state={day:1,treasury:18.4,reserves:68.2,approval:62,inflation:5.2,imports:"open",relations:{},logs:["تشكيل الحكومة وبدء العهدة الرئاسية الافتراضية."],news:["بدأت المحاكاة: تسلّمت الرئاسة في ديسمبر 2026."],selected:"الأغواط",cityFunds:2.4,cityProjects:3,cityService:68};
+const citizens=[["ياسين بن عيسى",34,"مهندس","الأغواط"],["مريم قادري",29,"طبيبة","الجزائر"],["سفيان بوعلام",46,"صاحب مؤسسة","وهران"],["ليلى شريف",38,"أستاذة","قسنطينة"],["كمال زروقي",51,"موظف بلدي","باتنة"],["نور الدين عمار",27,"عامل مصنع","سطيف"],["سميرة بن عمر",42,"ممرضة","الأغواط"],["رياض حمدي",31,"سائق","البليدة"]];
+const ministers=[["المالية","عبد الرحمن مراد"],["الداخلية","نادية قاسمي"],["الصناعة","كمال بوشارب"],["النقل","سليم عياد"],["الطاقة","فارس بن يوسف"]];
+function save(){
+ const payload=JSON.stringify(state);
+ try{if(window.AndroidStorage&&AndroidStorage.save){AndroidStorage.save(payload);}}
+ catch(e){localStorage.setItem("presidentDZ2026",payload);}
+ try{localStorage.setItem("presidentDZ2026",payload);}catch(e){}
+}
+function load(){
+ try{
+  let raw=(window.AndroidStorage&&AndroidStorage.load)?AndroidStorage.load():null;
+  let x=raw?JSON.parse(raw):JSON.parse(localStorage.getItem("presidentDZ2026"));
+  if(x)state={...state,...x};
+ }catch(e){try{let x=JSON.parse(localStorage.getItem("presidentDZ2026"));if(x)state={...state,...x}}catch(_e){}}
+}
+function tab(id){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));document.getElementById(id).classList.add("active");if(id==="city"){setTimeout(()=>{cityResize();cityDraw()},60)}}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function render(){document.getElementById("day").textContent="اليوم "+state.day;document.getElementById("treasury").textContent=state.treasury.toFixed(1)+" مليار $";document.getElementById("reserves").textContent=state.reserves.toFixed(1)+" مليار $";document.getElementById("approval").textContent=state.approval.toFixed(0)+"%";document.getElementById("inflation").textContent=state.inflation.toFixed(1)+"%";document.getElementById("importsState").textContent=state.imports==="open"?"مفتوح":state.imports==="closed"?"مغلق":"مقيّد";
+document.getElementById("wilayas").innerHTML=wilayaNames.map(n=>`<button class="wilaya" onclick="selectWilaya('${n}')">${n}</button>`).join("");
+document.getElementById("worldRelations").innerHTML=Object.entries(state.relations).slice(-6).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join("")||'<div class="muted">لم تصدر قرارات دبلوماسية بعد.</div>';
+document.getElementById("sectors").innerHTML=[["الطاقة",82],["الفلاحة",54],["الصناعة",48],["النقل",63],["الصحة",68],["السكن",59]].map(([n,v])=>`<div class="row"><span>${n}</span><div style="width:55%"><b>${v}%</b><div class="meter"><i style="width:${v}%"></i></div></div></div>`).join("");
+document.getElementById("ministers").innerHTML=ministers.map(([a,b])=>`<div class="row"><span>وزير ${a}</span><b>${b}</b></div>`).join("");
+document.getElementById("newsList").innerHTML=state.news.slice().reverse().map(n=>`<div class="news">${n}</div>`).join("");document.getElementById("diplomacyLog").innerHTML=state.logs.slice().reverse().map(n=>`<div class="news">${n}</div>`).join("");renderCitizens();save()}
+function selectWilaya(n){state.selected=n;let panel=document.getElementById("provincePanel");panel.style.display="block";let population=(0.35+wilayaNames.indexOf(n)*0.027).toFixed(2);panel.innerHTML=`<h3>ولاية ${n}</h3><div class="row"><span>السكان (تقدير لعبوي)</span><b>${population} مليون</b></div><div class="row"><span>النشاط الاقتصادي</span><b>متوسط إلى نشط</b></div><div class="row"><span>حركة المرور</span><b>نشطة — محاكاة</b></div><div class="row"><span>المرافق</span><b>سكن • مصانع • مدارس</b></div><div class="notice">في هذه النسخة الولاية لوحة محاكاة تخطيطية؛ ستضاف مجسمات المدن والحركة الحية في مرحلة العالم ثلاثي الأبعاد.</div><button onclick="tab('government');document.getElementById('citizenSearch').value='${n}';renderCitizens()">عرض مواطني الولاية</button>`;panel.scrollIntoView({behavior:"smooth"})}
+function renderCitizens(){let q=(document.getElementById("citizenSearch")?.value||"").trim();let list=citizens.filter(c=>!q||c.join(" ").includes(q));document.getElementById("citizens").innerHTML=list.map((c,i)=>`<div class="row"><div><b>${c[0]}</b><div class="muted">${c[1]} سنة • ${c[2]} • ${c[3]}</div></div><button onclick="citizenAction(${citizens.indexOf(c)})">الملف</button></div>`).join("")||'<div class="muted">لا توجد نتائج.</div>'}
+function citizenAction(i){let c=citizens[i];let choice=prompt("ملف "+c[0]+"\n1 تقييم إداري\n2 استدعاء رسمي\n3 فتح تحقيق قانوني\n4 إحالة إلى القضاء\n5 حفظ الملف دون إجراء\nاختر رقماً");let actions={"1":"تقييم إداري","2":"استدعاء رسمي","3":"فتح تحقيق قانوني","4":"إحالة إلى القضاء","5":"حفظ الملف"};if(actions[choice]){state.logs.push("ملف المواطن الافتراضي "+c[0]+": "+actions[choice]+".");state.news.push("إجراء إداري/قضائي جديد في ولاية "+c[3]+".");render()}}
+function trade(v){state.imports=v;let msg=v==="open"?"إعادة فتح الاستيراد":v==="closed"?"قرار افتراضي بغلق الاستيراد":"فرض قيود على الاستيراد";state.news.push(msg+". بدأت محاكاة أثر القرار على المخزون والأسعار.");state.inflation+=v==="closed"?.7:v==="restricted"?.25:-.15;state.approval+=v==="closed"?-2:1;render()}
+function diplomacy(){let c=document.getElementById("country").value,a=document.getElementById("dAction").value;let names={talk:"طلب مفاوضات",ambassador:"استدعاء السفير للتشاور",break:"قطع العلاقات الدبلوماسية",embassy:"فتح سفارة",aid:"تقديم دعم خارجي",border:"إغلاق الحدود",air:"تقييد المجال الجوي"};state.relations[c]=names[a];state.logs.push("مع "+c+": "+names[a]+".");state.news.push("تطور دبلوماسي: "+names[a]+" مع "+c+".");if(a==="aid")state.treasury-=.2;if(a==="break"){state.approval-=1;state.reserves-=.1}render()}
+function officialDecision(){let o=document.getElementById("official").value,a=document.getElementById("officialAction").value;state.news.push("قرار رئاسي بشأن "+o+": "+a+".");state.logs.push("إجراء إداري: "+a+" — "+o+".");render()}
+function nextDay(){state.day++;state.treasury+=.04;state.approval+=(Math.random()-.5)*1.2;state.inflation=Math.max(1,state.inflation+(Math.random()-.5)*.18);let events=["تقرير دوري حول أسعار المواد الأساسية.","اجتماع لمتابعة مشاريع البنية التحتية.","تقرير اقتصادي حول الصادرات.","تقييم الخدمات العمومية في إحدى الولايات.","محادثات تجارية افتراضية مع شريك دولي."];state.news.push("اليوم "+state.day+": "+events[Math.floor(Math.random()*events.length)]);render();tab("news")}
+load();render();
+cityResize();requestAnimationFrame(cityLoop);
+
+// مدينة الأغواط: محاكاة مرئية تفاعلية شبه ثلاثية الأبعاد
+const cityCanvas=document.getElementById('cityCanvas'), cityCtx=cityCanvas.getContext('2d');
+let cityCam={x:0,y:0,zoom:1}, cityPaused=false, cityLast=0, cityMinutes=8*60, cityCars=[], cityPeople=[], cityHits=[];
+const cityBlocks=[
+ {name:"مستشفى الأغواط الافتراضي",kind:"الصحة",x:-230,y:-100,w:120,h:82,color:"#d9e4df",jobs:210,capacity:"180 سريراً",budget:0.32},
+ {name:"جامعة عمار ثليجي",kind:"التعليم",x:30,y:-170,w:145,h:90,color:"#e6d4a9",jobs:340,capacity:"6,200 طالب",budget:0.48},
+ {name:"مصنع الصناعات الغذائية",kind:"مصنع",x:245,y:-70,w:150,h:100,color:"#c9d1dc",jobs:185,capacity:"إنتاج غذائي",budget:0.62},
+ {name:"السوق المركزي",kind:"تجارة",x:-310,y:120,w:112,h:76,color:"#e6b98a",jobs:96,capacity:"74 محلاً",budget:0.18},
+ {name:"مقر البلدية",kind:"إدارة",x:-55,y:80,w:105,h:78,color:"#d9d7c8",jobs:78,capacity:"خدمات المواطنين",budget:0.14},
+ {name:"محطة النقل",kind:"نقل",x:175,y:125,w:130,h:76,color:"#c7d8d4",jobs:64,capacity:"12 خطاً افتراضياً",budget:0.21},
+ {name:"حي النخيل السكني",kind:"سكن",x:420,y:130,w:160,h:115,color:"#dfc7a5",jobs:22,capacity:"420 مسكناً",budget:0.38},
+ {name:"مدرسة ابن خلدون",kind:"التعليم",x:-455,y:-175,w:105,h:72,color:"#e2d9b7",jobs:42,capacity:"680 تلميذاً",budget:0.09},
+ {name:"محطة معالجة المياه",kind:"مرفق",x:445,y:-185,w:125,h:85,color:"#b7d0d0",jobs:38,capacity:"مرفق حيوي",budget:0.27}
+];
+function iso(x,y){return {x:(x-y)*.72,y:(x+y)*.36};}
+function cityResize(){const r=cityCanvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cityCanvas.width=Math.max(1,Math.floor(r.width*d));cityCanvas.height=Math.max(1,Math.floor(r.height*d));cityCtx.setTransform(d,0,0,d,0,0)}
+function cityPoint(x,y){const w=cityCanvas.clientWidth,h=cityCanvas.clientHeight;return {x:w/2+(x+cityCam.x)*cityCam.zoom,y:h/2+(y+cityCam.y)*cityCam.zoom}}
+function poly(points,fill,stroke="#294b51"){cityCtx.beginPath();points.forEach((p,i)=>i?cityCtx.lineTo(p.x,p.y):cityCtx.moveTo(p.x,p.y));cityCtx.closePath();cityCtx.fillStyle=fill;cityCtx.fill();cityCtx.strokeStyle=stroke;cityCtx.lineWidth=1;cityCtx.stroke()}
+function cityDraw(){
+ const w=cityCanvas.clientWidth,h=cityCanvas.clientHeight;if(!w||!h)return;
+ cityCtx.clearRect(0,0,w,h);cityHits=[];
+ cityCtx.fillStyle="#88aaa0";cityCtx.fillRect(0,0,w,h);
+ // blocks/green spaces
+ for(let gx=-800;gx<=800;gx+=180)for(let gy=-500;gy<=500;gy+=170){
+  let p=cityPoint(...Object.values(iso(gx,gy)));
+  cityCtx.fillStyle=((gx+gy)/170)%2===0?"#91ad87":"#87a67e";
+  cityCtx.fillRect(p.x-30*cityCam.zoom,p.y-16*cityCam.zoom,60*cityCam.zoom,32*cityCam.zoom);
+ }
+ // road grid
+ cityCtx.lineCap="round";
+ for(let k=-3;k<=3;k++){
+  let a=cityPoint(...Object.values(iso(-760,k*150))),b=cityPoint(...Object.values(iso(760,k*150)));
+  cityCtx.beginPath();cityCtx.moveTo(a.x,a.y);cityCtx.lineTo(b.x,b.y);cityCtx.strokeStyle="#59676a";cityCtx.lineWidth=24*cityCam.zoom;cityCtx.stroke();
+  cityCtx.strokeStyle="#d9c98b";cityCtx.lineWidth=1.5*cityCam.zoom;cityCtx.setLineDash([12*cityCam.zoom,10*cityCam.zoom]);cityCtx.stroke();cityCtx.setLineDash([]);
+  let c=cityPoint(...Object.values(iso(k*190,-650))),d=cityPoint(...Object.values(iso(k*190,650)));
+  cityCtx.beginPath();cityCtx.moveTo(c.x,c.y);cityCtx.lineTo(d.x,d.y);cityCtx.strokeStyle="#59676a";cityCtx.lineWidth=22*cityCam.zoom;cityCtx.stroke();
+ }
+ // buildings, sorted by depth
+ cityBlocks.slice().sort((a,b)=>(a.x+a.y)-(b.x+b.y)).forEach((b,i)=>{
+  const p=iso(b.x,b.y),s=cityPoint(p.x,p.y),z=cityCam.zoom;
+  const bw=b.w*z*.72,bh=b.h*z*.55,ht=(28+(i%3)*10)*z;
+  const top=[{x:s.x-bw/2,y:s.y-bh/2-ht},{x:s.x+bw/2,y:s.y-bh/2-ht},{x:s.x+bw/2,y:s.y+bh/2-ht},{x:s.x-bw/2,y:s.y+bh/2-ht}];
+  poly([top[1],top[2],{x:top[2].x,y:top[2].y+ht},{x:top[1].x,y:top[1].y+ht}], "#9b927f");
+  poly([top[2],top[3],{x:top[3].x,y:top[3].y+ht},{x:top[2].x,y:top[2].y+ht}], "#746f67");
+  poly(top,b.color,"#5d6a68");
+  // windows
+  for(let q=0;q<3;q++){cityCtx.fillStyle="#527b83";cityCtx.fillRect(s.x-bw*.32+q*bw*.25,s.y-bh*.15-ht,bw*.10,bh*.16)}
+  cityCtx.fillStyle="#13283a";cityCtx.font=`${Math.max(9,10*z)}px Tahoma`;cityCtx.textAlign="center";cityCtx.fillText(b.name,s.x,s.y+bh/2+12*z);
+  cityHits.push({x:s.x-bw*.65,y:s.y-bh/2-ht-3,width:bw*1.3,height:bh+ht+bh*.5,building:b});
+ });
+ // animated cars
+ cityCars.forEach(c=>{
+  let x=-690+c.t*1380,y=c.lane;
+  let p=cityPoint(...Object.values(iso(x,y)));cityCtx.save();cityCtx.translate(p.x,p.y);cityCtx.rotate(-.25);
+  cityCtx.fillStyle=c.color;cityCtx.fillRect(-7*zFix(),-3*zFix(),14*zFix(),6*zFix());
+  cityCtx.fillStyle="#d9e7e9";cityCtx.fillRect(-4*zFix(),-2*zFix(),7*zFix(),3*zFix());cityCtx.restore();
+ });
+ cityPeople.forEach((p,i)=>{
+    let xy=iso(p.x+Math.sin(p.t*6+i)*22,p.y+Math.cos(p.t*5+i)*14),q=cityPoint(xy.x,xy.y);
+  cityCtx.fillStyle=p.color;cityCtx.beginPath();cityCtx.arc(q.x,q.y,3.2*cityCam.zoom,0,Math.PI*2);cityCtx.fill();
+ });
+ {const hr=(cityMinutes/60)%24,al=Math.max(0,Math.abs(hr-13)/11-.45)*1.1;if(al>0){cityCtx.fillStyle="rgba(8,16,44,"+Math.min(.6,al).toFixed(2)+")";cityCtx.fillRect(0,0,w,h)}}cityCtx.fillStyle="#fff";cityCtx.font="bold 12px Tahoma";cityCtx.textAlign="left";cityCtx.fillText("الأغواط • مركز المدينة",12,h-14);
+}
+function zFix(){return Math.max(.65,cityCam.zoom)}
+function cityLoop(ts){if(!cityLast)cityLast=ts;let dt=Math.min((ts-cityLast)/1000,.05);cityLast=ts;
+ if(!cityPaused){cityMinutes+=dt*3;cityCars.forEach(c=>c.t=(c.t+c.speed*dt*2)%1);cityPeople.forEach(p=>p.t=(p.t+p.speed*dt)%1)}
+ const hh=Math.floor(cityMinutes/60)%24,mm=Math.floor(cityMinutes%60);
+ const period=hh<6?"ليلاً":hh<12?"صباحاً":hh<18?"ظهراً":"مساءً";
+ document.getElementById("cityClock").textContent=String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")+" • "+period;
+ cityDraw();requestAnimationFrame(cityLoop)}
+function cityZoom(f){cityCam.zoom=Math.max(.55,Math.min(2.2,cityCam.zoom*f));cityDraw()}
+function cityReset(){cityCam={x:0,y:0,zoom:1};cityDraw()}
+function toggleCityPause(){cityPaused=!cityPaused;document.getElementById("cityPause").textContent=cityPaused?"استئناف الحركة":"إيقاف الحركة"}
+function showBuilding(b){
+ document.getElementById("cityBuildingDetail").innerHTML=`<h3>${b.name}</h3><div class="row"><span>نوع المنشأة</span><b>${b.kind}</b></div><div class="row"><span>الوظائف</span><b>${b.jobs}</b></div><div class="row"><span>السعة/الخدمة</span><b>${b.capacity}</b></div><div class="row"><span>ميزانية التشغيل</span><b>${b.budget.toFixed(2)} مليار دج</b></div><div class="card-actions"><button onclick="cityInvest('${b.name}',.05)">دعم المنشأة (+50 مليون دج)</button><button onclick="cityInvest('${b.name}',-.03)">ترشيد الميزانية</button></div><div class="muted">بيانات وأسماء وسعات تجريبية داخل عالم اللعبة.</div>`;
+}
+function cityInvest(name,amount){if(amount>0&&state.cityFunds<amount){alert("رصيد صندوق المدينة غير كافٍ.");return}state.cityFunds-=amount;state.cityService=Math.max(0,Math.min(100,state.cityService+(amount>0?2:-1)));state.news.push("قرار بلدي افتراضي: "+(amount>0?"دعم ":"ترشيد ")+name+".");save();render();let b=cityBlocks.find(x=>x.name===name);if(b)showBuilding(b)}
+let cityDrag=null;
+cityCanvas.addEventListener("pointerdown",e=>{cityDrag={x:e.clientX,y:e.clientY,moved:false,cx:cityCam.x,cy:cityCam.y};cityCanvas.setPointerCapture(e.pointerId)});
+cityCanvas.addEventListener("pointermove",e=>{if(!cityDrag)return;let dx=e.clientX-cityDrag.x,dy=e.clientY-cityDrag.y;if(Math.abs(dx)+Math.abs(dy)>4)cityDrag.moved=true;if(cityDrag.moved){cityCam.x=cityDrag.cx+dx/cityCam.zoom;cityCam.y=cityDrag.cy+dy/cityCam.zoom;cityDraw()}});
+cityCanvas.addEventListener("pointerup",e=>{if(!cityDrag)return;if(!cityDrag.moved){let r=cityCanvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=cityHits.slice().reverse().find(h=>x>=h.x&&x<=h.x+h.width&&y>=h.y&&y<=h.y+h.height);if(hit)showBuilding(hit.building)}cityDrag=null});
+for(let i=0;i<13;i++)cityCars.push({t:Math.random(),speed:.018+Math.random()*.018,lane:(i%5-2)*150,color:["#e7e3d6","#b8c7d0","#b9a17e","#344c5c"][i%4]});
+for(let i=0;i<34;i++)cityPeople.push({x:-450+Math.random()*900,y:-300+Math.random()*600,t:Math.random(),speed:.025+Math.random()*.035,color:["#263e54","#f2e5c7","#8a4e43"][i%3]});
+window.addEventListener("resize",()=>{cityResize();cityDraw()});
+
+</script>
+<script>
+const EV=[
+["ارتفاع أسعار النفط","ارتفعت أسعار المحروقات عالمياً. كيف توجّه العائدات الإضافية؟",[["تعزيز احتياطي الصرف",{r:1.2,a:1}],["زيادة الدعم والأجور",{t:-.6,a:5,i:.3}]]],
+["موجة جفاف","يهدد الجفاف محصول الحبوب في عدة ولايات.",[["استيراد القمح",{r:-1,t:-.2,a:1}],["دعم الفلاحين محلياً",{t:-.5,a:2,i:.2,s:2}]]],
+["إضراب قطاعي","أعلنت نقابات النقل إضراباً للمطالبة بزيادة الأجور.",[["الاستجابة للمطالب",{t:-.4,a:4,i:.3}],["رفض والتفاوض",{a:-3,s:-4}]]],
+["حرائق غابات","اندلعت حرائق في الشمال وتضرر السكان.",[["تعبئة عاجلة وتعويضات",{t:-.35,a:4,s:3}],["تعويضات محدودة",{t:-.1,a:-3,s:-2}]]],
+["عرض استثمار أجنبي","شركة أجنبية تعرض إنشاء مصنع في الجنوب.",[["القبول بشروط محلية",{t:.3,a:2,i:-.2}],["الرفض حفاظاً على السيادة",{a:1,s:1}]]],
+["احتجاجات السكن","شباب يطالبون بسكن اجتماعي.",[["إطلاق برنامج سكن",{t:-.6,a:5,s:3}],["تأجيل المشروع",{a:-4,s:-4}]]],
+["أزمة مياه","انقطاعات متكررة للماء في الأغواط ومدن الجنوب.",[["محطة معالجة عاجلة",{t:-.5,a:3,s:2,c:8}],["ترشيد التوزيع فقط",{a:-2,s:-1,c:-3}]]],
+["غلاء المواد الأساسية","ارتفعت أسعار المواد الأساسية بشكل ملحوظ.",[["تسقيف الأسعار",{a:3,i:-.6,t:-.2,s:-1}],["ترك السوق",{i:.4,a:-3}]]],
+["تمويل الجامعات","الجامعات تطلب تمويلاً للبحث العلمي.",[["رفع التمويل",{t:-.3,a:2,c:3}],["التجميد",{t:.1,a:-2}]]],
+["توتر حدودي","حادث أمني على الحدود الجنوبية.",[["تعزيز الانتشار",{t:-.4,s:4,a:1}],["دبلوماسية هادئة",{s:-1,a:1}]]],
+["تقرير تجاوزات","تقرير يكشف تجاوزات في مشروع بلدي.",[["تحقيق شفاف",{a:3,s:2,t:.1}],["إغلاق الملف",{a:-5,s:-3}]]],
+["عجز الميزانية","تحذير من عجز متزايد في الميزانية.",[["سياسة تقشف",{t:.6,a:-4,s:-2}],["اقتراض خارجي",{t:.8,r:-.5,i:.3}]]]
+];
+const CTR=["فرنسا","إسبانيا","إيطاليا","الولايات المتحدة","الصين","روسيا","تونس","ليبيا","النيجر","مالي","المغرب","موريتانيا"];
+const DEF=()=>({day:1,treasury:18.4,reserves:68.2,approval:62,inflation:5.2,stability:60,imports:"open",relations:{},rel:{},logs:["تشكيل الحكومة وبدء العهدة الرئاسية الافتراضية."],news:["بدأت المحاكاة: تسلّمت الرئاسة في ديسمبر 2026. مدة العهدة 60 شهراً."],selected:"الأغواط",cityFunds:2.4,cityProjects:3,cityService:68,pending:null,recent:[],over:null});
+state={...DEF(),...state};
+const st=document.createElement("style");st.textContent=".modal{position:fixed;inset:0;background:#000c;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}.mbox{background:#142237;border:1px solid #d7b56d;border-radius:14px;padding:16px;max-width:460px;width:100%;max-height:90vh;overflow:auto;line-height:1.8}.mbox h3{color:#d7b56d;margin:0 0 8px}";document.head.appendChild(st);
+const MD=document.createElement("div");MD.className="modal";document.body.appendChild(MD);
+function modal(x){MD.innerHTML='<div class="mbox">'+x+'</div>';MD.classList.add("on")}
+function closeModal(){MD.classList.remove("on")}
+function apply(f){state.treasury+=f.t||0;state.reserves+=f.r||0;state.approval+=f.a||0;state.inflation+=f.i||0;state.stability+=f.s||0;state.cityService+=f.c||0;clamp()}
+function clamp(){const k=(v,a,b)=>Math.max(a,Math.min(b,v));state.approval=k(state.approval,0,100);state.stability=k(state.stability,0,100);state.cityService=k(state.cityService,0,100);state.inflation=Math.max(.5,state.inflation)}
+function avgRel(){return CTR.reduce((s,c)=>s+(state.rel[c]??50),0)/CTR.length}
+function tick(){const m=state.imports,inc=.44+Math.random()*.33,exp=.5+(m==="closed"?-.05:m==="restricted"?-.02:0);
+ state.treasury+=inc-exp;state.reserves+=(m==="open"?-.08:m==="restricted"?0:.06)+(avgRel()-50)/800+(Math.random()-.4)*.2;
+ state.inflation+=(5-state.inflation)*.05+(m==="closed"?.15:0)+(Math.random()-.5)*.15;
+ state.approval+=(state.cityService-60)/60-(state.inflation>8?1.5:0)-(state.treasury<0?2:0)+(state.stability<30?-1.5:.1);
+ state.stability+=(state.approval>55?.5:-.5)-(state.inflation>9?1:0);state.cityFunds+=.05;state.cityService-=.4;clamp()}
+function showEvent(){const e=EV[state.pending];if(!e)return;modal(`<h3>${e[0]}</h3><div>${e[1]}</div>`+e[2].map((c,i)=>`<button class="primary" style="width:100%;margin-top:9px" onclick="choose(${i})">${c[0]}</button>`).join(""))}
+function choose(i){const c=EV[state.pending][2][i];apply(c[1]);state.news.push("قرار رئاسي في «"+EV[state.pending][0]+"»: "+c[0]+".");state.pending=null;closeModal();checkEnd();render()}
+function nextDay(){if(state.over)return showEnd();if(state.pending!==null)return showEvent();
+ tick();state.day++;state.news.push("تقرير الشهر "+state.day+": الخزينة "+state.treasury.toFixed(1)+" مليار $، الرضا "+state.approval.toFixed(0)+"%.");
+ if(checkEnd()){render();return}
+ let i;do{i=Math.floor(Math.random()*EV.length)}while(state.recent.includes(i));state.recent=[...state.recent.slice(-5),i];state.pending=i;render();tab("news");showEvent()}
+function checkEnd(){let r=null;
+ if(state.approval<=10)r=["انتهت رئاستك","فقدت ثقة الشارع واضطررت إلى الاستقالة.",0];
+ else if(state.stability<=8)r=["انهيار الاستقرار","اضطرابات واسعة أنهت قدرة الدولة على الحكم.",0];
+ else if(state.treasury<=-6)r=["أزمة مالية","عجز الخزينة شلّ الدولة وسقطت حكومتك.",0];
+ else if(state.day>60){const sc=Math.round(state.approval+state.stability+state.treasury*2+state.reserves/4);r=["أكملت العهدة الرئاسية","أنهيت 60 شهراً في الحكم. نتيجتك: "+sc+" نقطة.",1]}
+ if(r){state.over=r;state.pending=null;showEnd();return true}return false}
+function showEnd(){const r=state.over;modal(`<h3>${r[0]}</h3><div>${r[1]}</div><div class="muted">الرضا ${state.approval.toFixed(0)}% • الاستقرار ${state.stability.toFixed(0)}% • الخزينة ${state.treasury.toFixed(1)} مليار $</div><button class="primary" style="width:100%;margin-top:10px" onclick="restart()">ابدأ عهدة جديدة</button>`)}
+function restart(){state=DEF();closeModal();render();tab("world")}
+const RD={talk:5,ambassador:-3,break:-30,embassy:10,aid:15,border:-10,air:-8};
+function diplomacy(){if(state.over)return;const c=document.getElementById("country").value,a=document.getElementById("dAction").value;
+ const N={talk:"طلب مفاوضات",ambassador:"استدعاء السفير للتشاور",break:"قطع العلاقات الدبلوماسية",embassy:"فتح سفارة",aid:"تقديم دعم خارجي",border:"إغلاق الحدود",air:"تقييد المجال الجوي"};
+ state.rel[c]=Math.max(0,Math.min(100,(state.rel[c]??50)+RD[a]));state.relations[c]=N[a];
+ if(a==="aid")state.treasury-=.2;if(a==="break"){state.approval-=1;state.reserves-=.1}if(a==="border"||a==="air")state.stability+=1;
+ state.logs.push("مع "+c+": "+N[a]+" (العلاقة "+state.rel[c]+").");state.news.push("تطور دبلوماسي: "+N[a]+" مع "+c+".");clamp();render()}
+function officialDecision(){const o=document.getElementById("official").value,a=document.getElementById("officialAction").value;
+ apply({"تقييم الأداء":{a:.5},"إنهاء المهام وفق الإجراءات":{a:-1,s:-1},"فتح تدقيق إداري":{t:.1,s:-1,a:1},"تعيين خلف":{a:1,s:1}}[a]||{});
+ state.news.push("قرار رئاسي بشأن "+o+": "+a+".");state.logs.push("إجراء إداري: "+a+" — "+o+".");render()}
+function citizenAction(i){const c=citizens[i];window.citA=[["تقييم إداري",{}],["استدعاء رسمي",{s:-.3}],["فتح تحقيق قانوني",{s:-.5,a:-.3}],["إحالة إلى القضاء",{a:-.5}],["حفظ الملف",{}]];
+ modal(`<h3>ملف ${c[0]}</h3><div class="muted">${c[1]} سنة • ${c[2]} • ${c[3]}</div>`+citA.map((x,k)=>`<button style="width:100%;margin-top:7px" onclick="citAct(${i},${k})">${x[0]}</button>`).join("")+'<button class="danger" style="width:100%;margin-top:7px" onclick="closeModal()">إلغاء</button>')}
+function citAct(i,k){const c=citizens[i],x=citA[k];apply(x[1]);state.logs.push("ملف المواطن الافتراضي "+c[0]+": "+x[0]+".");state.news.push("إجراء جديد في ولاية "+c[3]+": "+x[0]+".");closeModal();render()}
+const _ci=cityInvest;cityInvest=function(n,a){if(a>0&&state.cityFunds<a){modal('<h3>رصيد غير كافٍ</h3><div class="muted">صندوق المدينة لا يكفي. ينمو الصندوق شهرياً.</div><button style="width:100%;margin-top:8px" onclick="closeModal()">حسناً</button>');return}_ci(n,a)};
+const _render=render;
+render=function(){_render();let s=document.getElementById("stab");if(!s){const d=document.createElement("div");d.className="stat";d.style.gridColumn="1/-1";d.innerHTML='<small>الاستقرار</small><b id="stab"></b>';document.querySelector(".stats").appendChild(d);s=document.getElementById("stab")}
+ s.textContent=state.stability.toFixed(0)+"%";document.getElementById("day").textContent="الشهر "+state.day+"/60";
+ document.getElementById("worldRelations").innerHTML=Object.entries(state.rel).map(([k,v])=>`<div class="row"><span>${k}</span><div style="width:55%"><b>${v}</b><div class="meter"><i style="width:${v}%"></i></div></div></div>`).join("")||'<div class="muted">لم تصدر قرارات دبلوماسية بعد.</div>'};
+render();if(state.over)showEnd();else if(state.pending!==null)showEvent();
+</script>
+</body></html>
