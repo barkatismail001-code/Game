@@ -58,7 +58,8 @@ jobs:
         run: |
           set -e
           TMP_DIR="$(mktemp -d)"
-          gradle wrapper --gradle-version 8.7 --distribution-type bin -p "$TMP_DIR"
+          printf "rootProject.name = 'wrapper_tmp'\n" > "$TMP_DIR/settings.gradle"
+          gradle wrapper --gradle-version 8.7 --distribution-type bin -p "$TMP_DIR" --no-daemon
           cp "$TMP_DIR/gradlew" ./gradlew
           mkdir -p gradle/wrapper
           cp "$TMP_DIR/gradle/wrapper/gradle-wrapper.jar" gradle/wrapper/
