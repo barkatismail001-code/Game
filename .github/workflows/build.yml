@@ -44,15 +44,25 @@ jobs:
             yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
           fi
 
+      - name: Normalize Gradle Properties
+        run: |
+          cat > gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          EOF
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Ensure Gradle Wrapper
+      - name: Ensure Gradle Wrapper 8.7
         run: |
           set -e
-          if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.7 --distribution-type bin
-          fi
+          TMP_DIR="$(mktemp -d)"
+          gradle wrapper --gradle-version 8.7 --distribution-type bin -p "$TMP_DIR"
+          cp "$TMP_DIR/gradlew" ./gradlew
+          mkdir -p gradle/wrapper
+          cp "$TMP_DIR/gradle/wrapper/gradle-wrapper.jar" gradle/wrapper/
+          cp "$TMP_DIR/gradle/wrapper/gradle-wrapper.properties" gradle/wrapper/
           chmod +x gradlew
 
       - name: Build Debug APK
